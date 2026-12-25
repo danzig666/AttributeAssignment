@@ -15,7 +15,7 @@
 
 import os
 
-from PyQt5 import uic, QtWidgets, QtCore
+from qgis.PyQt import uic, QtWidgets, QtCore
 from qgis.gui import *
 from .AttributeAssignment_base import Ui_AttributeAssignment
 

@@ -13,7 +13,7 @@
  ***************************************************************************/
 """
 
-from PyQt5 import QtCore, QtGui, QtWidgets
+from qgis.PyQt import QtCore, QtGui, QtWidgets
 
 try:
     _fromUtf8 = QtCore.QString.fromUtf8
@@ -34,7 +34,7 @@ class Ui_AttributeAssignment(object):
         AttributeAssignment.setObjectName(_fromUtf8("AttributeAssignment"))
         AttributeAssignment.resize(240, 220)
         AttributeAssignment.move(50, 125)
-        self.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+        self.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.label_layer = QtWidgets.QLabel(AttributeAssignment)
         self.label_layer.setGeometry(QtCore.QRect(20, 15, 201, 21))
         font = QtGui.QFont()
@@ -73,8 +73,18 @@ class Ui_AttributeAssignment(object):
         self.lineEdit_text.setObjectName(_fromUtf8("lineEdit_text"))
         self.retranslateUi(AttributeAssignment)
         # QtCore.QObject.connect(self.mMapLayerComboBox, QtCore.SIGNAL(_fromUtf8("layerChanged(QgsMapLayer*)")), self.mFieldComboBox.setLayer)
-        self.mMapLayerComboBox.layerChanged.connect(self.mFieldComboBox.setLayer)
+        # QGIS 4 emits None here when a layer is added or removed, and selects the
+        # new current layer only afterwards, so read it once the change is done.
+        self.fieldRefreshTimer = QtCore.QTimer(AttributeAssignment)
+        self.fieldRefreshTimer.setSingleShot(True)
+        self.fieldRefreshTimer.timeout.connect(self.refreshFields)
+        self.mMapLayerComboBox.layerChanged.connect(lambda *_: self.fieldRefreshTimer.start(0))
         QtCore.QMetaObject.connectSlotsByName(AttributeAssignment)
+
+    def refreshFields(self):
+        layer = self.mMapLayerComboBox.currentLayer()
+        if self.mFieldComboBox.layer() != layer:
+            self.mFieldComboBox.setLayer(layer)
 
     def retranslateUi(self, AttributeAssignment):
         AttributeAssignment.setWindowTitle(_translate("AttributeAssignment", u"AttributeAssignment", None))

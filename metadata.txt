@@ -2,8 +2,10 @@
 [general]
 name=AttributeAssignment
 qgisMinimumVersion=3.0
+qgisMaximumVersion=4.99
+supportsQt6=True
 description=AttributeAssignment
-version=2.0
+version=2.1
 author=Yasunori Kirimoto
 email=contact@day-journal.com
 
@@ -13,6 +15,13 @@ tracker=https://github.com/dayjournal/AttributeAssignment/issues
 repository=https://github.com/dayjournal/AttributeAssignment
 
 tags=Attribute,vector
+
+changelog=2.1
+    - QGIS 4 / Qt6 compatibility (still runs on QGIS 3 / Qt5).
+    - The value is written into the chosen layer even when several layers have the same name.
+    - The clicked feature is changed, not a neighbour whose bounding box covers the click.
+    - Points and lines can be clicked with the usual QGIS search tolerance.
+    - Fixed an error at startup when no interface language was set.
 
 homepage=https://github.com/dayjournal/AttributeAssignment
 category=Vector
