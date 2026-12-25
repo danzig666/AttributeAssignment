@@ -9,10 +9,10 @@ version=2.1
 author=Yasunori Kirimoto
 email=contact@day-journal.com
 
-about=Easy to assign an attribute on QGIS
+about=Easy to assign an attribute on QGIS. Fork of the plugin by Yasunori Kirimoto (https://github.com/dayjournal/qgis-attributeassignment-plugin), updated for QGIS 4.
 
-tracker=https://github.com/dayjournal/AttributeAssignment/issues
-repository=https://github.com/dayjournal/AttributeAssignment
+tracker=https://github.com/danzig666/AttributeAssignment
+repository=https://github.com/danzig666/AttributeAssignment
 
 tags=Attribute,vector
 
@@ -23,7 +23,7 @@ changelog=2.1
     - Points and lines can be clicked with the usual QGIS search tolerance.
     - Fixed an error at startup when no interface language was set.
 
-homepage=https://github.com/dayjournal/AttributeAssignment
+homepage=https://github.com/danzig666/AttributeAssignment
 category=Vector
 icon=icon.png
 
